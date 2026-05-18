@@ -1,3 +1,51 @@
 spring:
   application:
     name: ai-love-assistant
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://100.93.1.32:5432/ai_love_db
+    username: root
+    password: ${DB_PASSWORD:w20040829}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY}
+      chat:
+        options:
+          model: qwen-plus
+
+# 对话记忆持久化：memory（仅内存）| file（本地 JSON）| database（PostgreSQL，默认）
+app:
+  chat-memory:
+    type: database
+    file-dir: ./data/chat-memory
+    max-messages: 10
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+# springdoc-openapi
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.ai.ailoveassistant.controller
+# knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
