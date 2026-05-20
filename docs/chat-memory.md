@@ -2,6 +2,8 @@
 
 本文档说明 `ai-love-assistant` 中 **多轮对话记忆**、**全量聊天历史** 与 **Advisor 链** 的整体设计，便于阅读代码、排查问题或准备面试。
 
+FAQ 知识库 RAG 见 [rag-knowledge.md](./rag-knowledge.md)（[本地](./rag-local.md) · [云](./rag-cloud.md)）。
+
 ---
 
 ## 1. 要解决什么问题？

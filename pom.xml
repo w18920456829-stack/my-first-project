@@ -58,6 +58,10 @@
             <version>5.6.2</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-markdown-document-reader</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -65,7 +69,21 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- RAG：PgVector 持久化向量库 + QuestionAnswerAdvisor -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-advisors-vector-store</artifactId>
         </dependency>
 
         <!-- Spring AI Alibaba（通义千问 / DashScope） -->
@@ -73,6 +91,8 @@
             <groupId>com.alibaba.cloud.ai</groupId>
             <artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
         </dependency>
+
+        <!-- 百炼云知识库 RAG：DashScopeDocumentRetriever / DocumentRetrievalAdvisor 在 starter-dashscope 中 -->
 
         <dependency>
             <groupId>org.postgresql</groupId>
@@ -107,6 +127,7 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- DashScope / RAG 等扩展模块版本（与主 BOM 1.1.2.0 拆分发布） -->
             <dependency>
                 <groupId>com.alibaba.cloud.ai</groupId>
                 <artifactId>spring-ai-alibaba-extensions-bom</artifactId>

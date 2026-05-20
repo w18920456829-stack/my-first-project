@@ -17,9 +17,20 @@ spring:
   ai:
     dashscope:
       api-key: ${DASHSCOPE_API_KEY}
+      # 子业务空间知识库检索时需配置（与 app.rag.cloud.workspace-id 保持一致）
+      workspace-id: ${BAILIAN_WORKSPACE_ID:}
       chat:
         options:
           model: qwen-plus
+      embedding:
+        options:
+          model: text-embedding-v3
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        # dimensions 省略时由 EmbeddingModel.dimensions() 自动推断，须与模型一致
 
 # 对话记忆持久化：memory（仅内存）| file（本地 JSON）| database（PostgreSQL，默认）
 app:
@@ -27,6 +38,32 @@ app:
     type: database
     file-dir: ./data/chat-memory
     max-messages: 10
+  # RAG：本地 pgvector + 百炼云知识库（可混合）
+  rag:
+    local:
+      enabled: true
+      index-on-startup: true
+      force-reindex: false
+      markdown-location: classpath:document/*.md
+      top-k: 4
+      similarity-threshold: 0.5
+      advisor-order: 50
+      fail-on-index-error: false
+      index-batch-size: 32
+    # 阿里云百炼云知识库（需在控制台创建并解析完成）
+    cloud:
+      enabled: ${BAILIAN_RAG_ENABLED:false}
+      index-id: ${BAILIAN_INDEX_ID:}
+      index-name: ${BAILIAN_INDEX_NAME:}
+      workspace-id: ${BAILIAN_WORKSPACE_ID:}
+      rerank-top-n: 5
+      rerank-min-score: 0.2
+      enable-reranking: true
+      advisor-order: 48
+    # 本地 + 云同时启用时，是否用 HybridKnowledgeAdvisor 合并检索
+    hybrid:
+      enabled: true
+      advisor-order: 49
 
 server:
   port: 8123
